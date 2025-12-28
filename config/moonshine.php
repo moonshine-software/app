@@ -7,7 +7,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use MoonShine\ColorManager\Palettes\PurplePalette;
+use MoonShine\ColorManager\Palettes\NeutralPalette;
 use MoonShine\Crud\Forms\FiltersForm;
 use MoonShine\Crud\Forms\LoginForm;
 use MoonShine\Laravel\Exceptions\MoonShineNotFoundException;
@@ -23,6 +23,12 @@ return [
     'logo' => '/vendor/moonshine/logo-small.svg',
     'logo_small' => '/vendor/moonshine/logo-small.svg',
 
+    'favicons' => [
+        'apple-touch' => '/vendor/moonshine/apple-touch-icon.png',
+        '32' => '/vendor/moonshine/favicon-32x32.png',
+        '16' => '/vendor/moonshine/favicon-16x16.png',
+        'safari-pinned-tab' => '/vendor/moonshine/safari-pinned-tab.svg',
+    ],
 
     // Default flags
     'use_migrations' => true,
@@ -79,7 +85,7 @@ return [
 
     // Layout, palette, pages, forms
     'layout' => App\MoonShine\Layouts\MoonShineLayout::class,
-    'palette' => PurplePalette::class,
+    'palette' => NeutralPalette::class,
 
     'forms' => [
         'login' => LoginForm::class,
