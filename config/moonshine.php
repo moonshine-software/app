@@ -2,6 +2,7 @@
 
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
@@ -37,6 +38,18 @@ return [
     'use_routes' => true,
     'use_profile' => true,
 
+    // Escaping defaults for field and component content
+    'escapes' => [
+        'label' => true,
+        'hint' => true,
+        'prefix' => true,
+        'suffix' => true,
+        'before_render' => true,
+        'after_render' => true,
+        'value' => true,
+        'value_on_apply' => true,
+    ],
+
     // Routing
     'domain' => env('MOONSHINE_DOMAIN'),
     'prefix' => env('MOONSHINE_ROUTE_PREFIX', 'admin'),
@@ -49,6 +62,7 @@ return [
 
     // Middleware
     'middleware' => [
+        ConvertEmptyStringsToNull::class,
         EncryptCookies::class,
         AddQueuedCookiesToResponse::class,
         StartSession::class,
@@ -62,6 +76,7 @@ return [
     // Storage
     'disk' => 'public',
     'disk_options' => [],
+    'allowed_extensions' => [],
     'cache' => 'file',
 
     // Authentication and profile
